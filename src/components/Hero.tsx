@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { FACTS, HERO } from "@/lib/content";
 import { Icon, Stars } from "./ui";
 
-const MS = 6000;
+const MS = 3500; // time each banner stays up; the progress bar follows it
 export function Hero() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -16,7 +16,7 @@ export function Hero() {
   const step = (d: number) => setI((n) => (n + d + HERO.length) % HERO.length);
   return (
     <section className="hero" aria-roledescription="carousel" aria-label="What's new at Aurique"
-      onFocus={() => setHold(true)} onBlur={() => setHold(false)} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
+      onFocus={(e) => setHold(e.target.matches(":focus-visible"))} onBlur={() => setHold(false)}
       onTouchStart={(e) => { x0.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { if (x0.current === null) return; const d = e.changedTouches[0].clientX - x0.current; if (Math.abs(d) > 45) step(d < 0 ? 1 : -1); x0.current = null; }}>
       {HERO.map((s, n) => (
@@ -24,13 +24,13 @@ export function Hero() {
           <img src={s.image} alt="" className={`slide-img s-${s.id}`} fetchPriority={n === 0 ? "high" : "low"} />
           <div className="slide-text">
             {n === 0 ? <h1>{s.title} <em>{s.soft}</em></h1> : <h2>{s.title} <em>{s.soft}</em></h2>}
-            <p>{s.body}</p><Link className="btn" href={s.href}>{s.cta}</Link>
+            <p>{s.body}</p><Link className="btn" href={s.href} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>{s.cta}</Link>
           </div>
         </div>
       ))}
       <Link href="/reviews" className="hero-pill"><Stars /><span>See what people say</span></Link>
       <div className="dots">
-        {HERO.map((s, n) => <button type="button" key={s.id} aria-label={`Show slide ${n + 1}: ${s.title} ${s.soft}`} aria-current={n === i} onClick={() => setI(n)}><i key={n === i ? "a" : "b"} className={n === i ? (stop ? "full" : "run") : ""} /></button>)}
+        {HERO.map((s, n) => <button type="button" key={s.id} aria-label={`Show slide ${n + 1}: ${s.title} ${s.soft}`} aria-current={n === i} onClick={() => setI(n)}><i key={n === i ? "a" : "b"} className={n === i ? (stop ? "full" : "run") : ""} style={{ animationDuration: `${MS}ms` }} /></button>)}
         <button type="button" className="dots-pause" aria-label={paused ? "Play slides" : "Pause slides"} onClick={() => setPaused(!paused)}><Icon n={paused ? "play" : "pause"} s={14} /></button>
       </div>
       <div className="ticker"><ul>{FACTS.map((f) => <li key={f}>{f}</li>)}</ul><ul aria-hidden="true">{FACTS.map((f) => <li key={f}>{f}</li>)}</ul></div>
