@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FACTS, HERO } from "@/lib/content";
-import { Icon, Stars } from "./ui";
+import { Icon, Stars, Tabby } from "./ui";
 
 const MS = 3500; // time each banner stays up; the progress bar follows it
 export function Hero() {
@@ -28,6 +28,7 @@ export function Hero() {
           </div>
         </div>
       ))}
+      <div className="pills"><Tabby>Buy now, pay later</Tabby><span className="pill">Free UAE delivery</span></div>
       <Link href="/reviews" className="hero-pill"><Stars /><span>See what people say</span></Link>
       <div className="dots">
         {HERO.map((s, n) => <button type="button" key={s.id} aria-label={`Show slide ${n + 1}: ${s.title} ${s.soft}`} aria-current={n === i} onClick={() => setI(n)}><i key={n === i ? "a" : "b"} className={n === i ? (stop ? "full" : "run") : ""} style={{ animationDuration: `${MS}ms` }} /></button>)}

@@ -67,3 +67,6 @@ export function Loop({ src, label, controls = true }: { src: string; label: stri
     </>
   );
 }
+
+/** Tabby badge, the official logo from tabby's own widget. */
+export const Tabby = ({ children }: { children: ReactNode }) => <span className="pill"><img src="/tabby.svg" alt="tabby" width={51} height={20} />{children}</span>;
