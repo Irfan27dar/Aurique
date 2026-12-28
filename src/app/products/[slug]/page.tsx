@@ -12,7 +12,7 @@ export default async function Page({ params }: P) {
   return (
     <>
       <section className="wrap pdp"><Gallery images={p.gallery} name={p.name} />
-        <div className="pdp-info"><p className="card-when">{p.when}</p><h1>{p.name}</h1><p className="lead">{p.line}</p>
+        <div className="pdp-info"><p className="card-when">{p.when}</p><h1>{p.name}</h1><div className="gold-rule" /><p className="lead">{p.line}</p>
           <p className="price big-price"><strong>{p.price} AED</strong> <s aria-label={`Was ${p.was} AED`}>{p.was} AED</s> <span className="save">Save {p.was - p.price} AED</span></p>
           <ul className="ticks">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
           <div id="buy"><AddButton slug={p.slug} className="btn wide-btn" /></div><p className="small">{OFFER.short}. Pay by card, or in 4 with tabby. {p.size}.</p>

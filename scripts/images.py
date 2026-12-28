@@ -37,17 +37,17 @@ def rs(a,s):
     return np.stack([f(a[...,k]) for k in range(a.shape[2])],-1)
 LIFT=(1.13,1.14,1.17)
 # pump hero, same 21:9 shape as the others
-W,H=2688,1152; bg=grad(W,H,[(0,(214,238,255)),(.5,(150,212,255)),(1,(255,158,205))])
-yy,xx=np.mgrid[0:H,0:W]; r=np.hypot(xx-1960,yy-590); disc=np.clip((470-r)/2,0,1)[...,None]; bg=bg*(1-disc)+np.array((255,196,224),np.float32)*disc
+W,H=2688,1152; bg=grad(W,H,[(0,(196,213,207)),(.5,(183,203,196)),(1,(160,190,182))])
+yy,xx=np.mgrid[0:H,0:W]; r=np.hypot(xx-1960,yy-590); disc=np.clip((470-r)/2,0,1)[...,None]; bg=bg*(1-disc)+np.array((244,237,235),np.float32)*disc
 im,m=subject("024",LIFT); k=H/im.shape[0]*1.12; bg=comp(bg,rs(im,k),np.clip(rs(m,k),0,1),900,H-round(im.shape[0]*k))
 save(Image.fromarray(np.clip(bg,0,255).astype(np.uint8)),"hero-pump",2400)
-# founder on pink
-im,m=subject("founder",(1.05,1.05,1.05)); h,w=im.shape[:2]; bg=grad(w,h,[(0,(255,196,224)),(1,(255,226,240))])
+# founder on soft rose
+im,m=subject("founder",(1.05,1.05,1.05)); h,w=im.shape[:2]; bg=grad(w,h,[(0,(225,189,181)),(1,(244,237,235))])
 save(Image.fromarray(np.clip(comp(bg,im,m,0,0),0,255).astype(np.uint8)).crop((round(w*.2),round(h*.2),round(w*.2)+round(h*.8),h)),"founder",1100)
 # pump loop: square 900, half speed there, ends on a hold, then a short dissolve to the start (never reversed: cream must not go back in)
 N=range(4,46)
 def frame(i):
-    im,m=subject(f"{i:03d}",LIFT); bg=grad(900,900,[(0,(206,235,255)),(1,(140,206,255))]); k=900/1080
+    im,m=subject(f"{i:03d}",LIFT); bg=grad(900,900,[(0,(200,216,210)),(1,(176,199,191))]); k=900/1080
     return np.clip(comp(bg,rs(im,k),np.clip(rs(m,k),0,1),-300,0),0,255).astype(np.uint8)
 with ThreadPoolExecutor(6) as ex: fr=list(ex.map(frame,N))
 p=subprocess.Popen([FF,"-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","900x900","-r","18","-i","-","-an","-c:v","libx264","-crf","21","-pix_fmt","yuv420p","-movflags","+faststart","public/video/press.mp4"],stdin=subprocess.PIPE)

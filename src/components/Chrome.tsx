@@ -16,7 +16,7 @@ export function Header() {
       <div className="topbar"><Link href="/#shop">{OFFER.short}</Link><Link className="wide" href="/reviews"><Stars /> Read our reviews</Link><Link className="wide" href="/#approved">Registered on Montaji, Dubai Municipality</Link></div>
       <header className="header">
         <button type="button" className="icon-btn burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(!menu)}><Icon n={menu ? "close" : "menu"} /></button>
-        <Link href="/" className="logo" onClick={() => setMenu(false)}><img src="/logo.svg" alt="Aurique home" /></Link>
+        <Link href="/" className="logo" onClick={() => setMenu(false)}><img src="/logo-gold.svg" alt="Aurique home" /></Link>
         <nav className={menu ? "nav open" : "nav"} aria-label="Main">{NAV.map(([l, h]) => <Link key={l} href={h} onClick={() => setMenu(false)}>{l}</Link>)}</nav>
         <button type="button" className="icon-btn bag" aria-label={`Open bag, ${count} items`} onClick={() => setOpen(true)}><Icon n="bag" />{count > 0 && <b>{count}</b>}</button>
       </header>
@@ -52,7 +52,7 @@ export function CartDrawer() {
 export function Footer() {
   return (
     <footer className="footer"><div className="wrap foot-grid">
-      <div><img src="/logo.svg" alt="Aurique" className="foot-logo" /><p>Two-step skincare, made in the UAE.</p></div>
+      <div><img src="/logo-gold.svg" alt="Aurique" className="foot-logo" /><p>Two-step skincare, made in the UAE.</p></div>
       <div><h2>Shop</h2>{PRODUCTS.map((p) => <Link key={p.slug} href={`/products/${p.slug}`}>{p.name}</Link>)}</div>
       <div><h2>Learn</h2><Link href="/#why">Why it works</Link><Link href="/#pump">The airless pump</Link><Link href="/#approved">Our standards</Link><Link href="/reviews">Reviews</Link><Link href="/#faq">Questions</Link></div>
       <div><h2>Say hi</h2><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={INSTAGRAM}>Instagram</a><a href={`${STORE}/policies/privacy-policy`}>Privacy policy</a></div>
