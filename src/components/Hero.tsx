@@ -22,7 +22,7 @@ export function Hero() {
       {HERO.map((s, n) => (
         <div key={s.id} className={`slide ${s.tone} ${n === i ? "on" : ""}`} inert={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${HERO.length}`}>
           <img src={s.image} alt="" className={`slide-img s-${s.id}`} fetchPriority={n === 0 ? "high" : "low"} />
-          <div className="slide-text">
+          <div className="slide-text">{s.eyebrow && <span className="eyebrow">{s.eyebrow}</span>}
             {n === 0 ? <h1>{s.title} <em>{s.soft}</em></h1> : <h2>{s.title} <em>{s.soft}</em></h2>}
             <p>{s.body}</p><Link className="btn" href={s.href} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>{s.cta}</Link>
           </div>

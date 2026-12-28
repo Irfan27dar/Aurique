@@ -61,12 +61,13 @@ export const PRODUCTS: Product[] = [
 ];
 export const bySlug = (s: string) => PRODUCTS.find((p) => p.slug === s)!;
 
-export type Slide = { id: string; title: string; soft: string; body: string; cta: string; href: string; image: string; tone: "pink" | "blue"; video?: string };
+export type Slide = { id: string; eyebrow?: string; title: string; soft: string; body: string; cta: string; href: string; image: string; tone: "pink" | "blue" | "rose"; video?: string };
 export const HERO: Slide[] = [
-  { id: "two-steps", title: "Great skin,", soft: "in two easy steps", body: "One cream in the morning. One cream at night. You're done.", cta: "Shop the duo", href: "/products/the-duo", image: "/images/hero-duo.webp", tone: "pink" },
-  { id: "pump", title: "One press,", soft: "just the right amount", body: "No fingers in the jar. Our airless pump limits how much air gets to your cream.", cta: "See the pump", href: "/#pump", image: "/images/hero-pump.webp", tone: "blue" },
+  { id: "two-steps", eyebrow: "Why choose Aurique?", title: "Your skincare routine", soft: "in just 2 steps", body: "Hydrate and brighten with Hydra Glow by day, then renew and smooth with retinal-powered Rejuvenate+ by night.", cta: "Shop the duo", href: "/products/the-duo", image: "/images/hero-duo.webp", tone: "pink" },
+  { id: "pump", eyebrow: "Why choose Aurique?", title: "Freshness", soft: "in every pump", body: "Our airless pump system helps protect active ingredients from air exposure and contamination, delivering the right amount with every press.", cta: "See the pump", href: "/#pump", image: "/images/hero-pump.webp", tone: "blue" },
+  { id: "reviews", eyebrow: "Why choose Aurique?", title: "250+ reviews", soft: "and counting", body: "Discover why our customers are making Aurique part of their daily skincare ritual, from lasting hydration to visibly smoother, more radiant skin.", cta: "Read the reviews", href: "/reviews", image: "/images/hero-reviews.webp", tone: "rose" },
+  { id: "approved", eyebrow: "Why choose Aurique?", title: "Made in the UAE,", soft: "held to international standards", body: "Montaji registered and manufactured to internationally recognised GMP and ISO standards, with quality and care behind every formulation.", cta: "See our standards", href: "/#approved", image: "/images/hero-approved.webp", tone: "blue" },
   { id: "mums", title: "Made for mums", soft: "with no spare time", body: "Two creams, one pump each. Under two minutes, morning and night.", cta: "Why mums love it", href: "/#mums", image: "/images/hero-mums.webp", tone: "pink" },
-  { id: "approved", title: "Made in the UAE,", soft: "registered in the UAE", body: "Both creams are registered on Montaji, Dubai Municipality's product system.", cta: "See our standards", href: "/#approved", image: "/images/hero-approved.webp", tone: "blue" },
   { id: "delivery", title: OFFER.title, soft: OFFER.titleSoft, body: OFFER.body, cta: "Shop now", href: "/#shop", image: "/images/hero-delivery.webp", tone: "pink" },
 ];
 

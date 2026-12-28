@@ -112,3 +112,7 @@ p,dd,li{color:inherit}body{color:var(--soft)}h1,h2,h3,summary,dt,.price strong,.
 .h,.big p,.slide-text h1,.slide-text h2{font-variant-numeric:lining-nums}
 @media(max-width:860px){.topbar{font-size:12.5px;letter-spacing:-.01em}}
 .s-pump{object-position:50% 88%}@media(max-width:860px){.s-pump{object-position:82% 50%}}
+.slide.rose{background:#ecd6d0}.eyebrow{display:block;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#755825;margin-bottom:14px}
+.slide-text p{font-size:clamp(15.5px,1.15vw,18px);max-width:29em}
+@media(max-width:860px){.hero{height:760px}.slide-img{height:50%}.eyebrow{font-size:11.5px;letter-spacing:.2em;margin-bottom:10px}.slide-text p{font-size:15.5px;line-height:1.5}}
+.hero-pill{transition:opacity .3s,visibility .3s}.hero:has(.slide.rose.on) .hero-pill{opacity:0;visibility:hidden}.s-reviews{object-position:100% 12%}
