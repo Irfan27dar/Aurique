@@ -7,7 +7,7 @@ S=sys.argv[1]; A="assets-src/"; O="public/images/"; FF="/opt/homebrew/opt/ffmpeg
 def save(im,n,w=None,q=84):
     if w and im.width>w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
     im.save(O+n+".webp",quality=q,method=5)
-for n in ["hero-duo","hero-mums","hero-approved","hero-delivery"]: save(Image.open(A+n+".png").convert("RGB"),n,2400)
+for n in ["hero-pump","hero-duo","hero-mums","hero-approved","hero-delivery"]: save(Image.open(A+n+".png").convert("RGB"),n,2400)
 for n in ["card-hydra","card-night","card-duo"]: save(Image.open(A+n+".png").convert("RGB"),n,1000)
 for n in ["why-retinal","why-hydrate","why-clean","why-uae"]: save(Image.open(A+n+".png").convert("RGB"),n,1200)
 for n in ["model-routine","model-bundle","flowers"]:
@@ -36,20 +36,25 @@ def rs(a,s):
     h,w=a.shape[:2]; f=lambda c:np.asarray(Image.fromarray(c).resize((round(w*s),round(h*s)),Image.LANCZOS))
     return np.stack([f(a[...,k]) for k in range(a.shape[2])],-1)
 LIFT=(1.13,1.14,1.17)
-# pump hero, same 21:9 shape as the others
-W,H=2688,1152; bg=grad(W,H,[(0,(196,213,207)),(.5,(183,203,196)),(1,(160,190,182))])
-yy,xx=np.mgrid[0:H,0:W]; r=np.hypot(xx-1960,yy-590); disc=np.clip((470-r)/2,0,1)[...,None]; bg=bg*(1-disc)+np.array((244,237,235),np.float32)*disc
-im,m=subject("024",LIFT); k=H/im.shape[0]*1.12; bg=comp(bg,rs(im,k),np.clip(rs(m,k),0,1),900,H-round(im.shape[0]*k))
-save(Image.fromarray(np.clip(bg,0,255).astype(np.uint8)),"hero-pump",2400)
 # founder on soft rose
 im,m=subject("founder",(1.05,1.05,1.05)); h,w=im.shape[:2]; bg=grad(w,h,[(0,(225,189,181)),(1,(244,237,235))])
 save(Image.fromarray(np.clip(comp(bg,im,m,0,0),0,255).astype(np.uint8)).crop((round(w*.2),round(h*.2),round(w*.2)+round(h*.8),h)),"founder",1100)
 # pump loop: square 900, half speed there, ends on a hold, then a short dissolve to the start (never reversed: cream must not go back in)
 N=range(4,46)
 def frame(i):
-    im,m=subject(f"{i:03d}",LIFT); bg=grad(900,900,[(0,(200,216,210)),(1,(176,199,191))]); k=900/1080
-    return np.clip(comp(bg,rs(im,k),np.clip(rs(m,k),0,1),-300,0),0,255).astype(np.uint8)
+    # no cut-out: the real grey wall is recoloured, so the real hand edges stay
+    im=np.asarray(Image.open(f"{S}/pumpf/{i:03d}.png").convert("RGB").crop((333,0,1413,1080)).resize((900,900),Image.LANCZOS)).astype(np.float32)
+    mk=Image.open(f"{S}/mask/{i:03d}.png").convert("L").crop((333,0,1413,1080)).resize((900,900))
+    far=1-np.asarray(mk.filter(ImageFilter.MaxFilter(15))).astype(np.float32)[...,None]/255
+    yy,xx=np.mgrid[0:900,0:900]/900; P=np.stack([np.ones_like(xx),xx,yy,xx*yy,xx*xx,yy*yy],-1).astype(np.float32)
+    sel=np.zeros((900,900),bool); sel[::9,::9]=True; sel&=far[...,0]>.99                    # fit the wall's light, ignoring the hands
+    wall=P@np.linalg.lstsq(P[sel],im[sel],rcond=None)[0]
+    tint=im/np.maximum(wall,60)*grad(900,900,[(0,(200,216,210)),(1,(176,199,191))])
+    hand=np.clip(im/255*np.array(LIFT),0,1); hand=(1-(1-hand)**1.18)*255
+    m=np.asarray(mk.filter(ImageFilter.GaussianBlur(3))).astype(np.float32)[...,None]/255; m=np.clip((m-.5)/.5,0,1)
+    return np.clip(tint*(1-m)+hand*m,0,255).astype(np.uint8)
 with ThreadPoolExecutor(6) as ex: fr=list(ex.map(frame,N))
+if "--test" in sys.argv: Image.fromarray(np.hstack([fr[0],fr[18],fr[41]])).save(S+"/pt.png"); sys.exit()
 p=subprocess.Popen([FF,"-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","900x900","-r","18","-i","-","-an","-c:v","libx264","-crf","21","-pix_fmt","yuv420p","-movflags","+faststart","public/video/press.mp4"],stdin=subprocess.PIPE)
 for f in fr+[fr[-1]]*12: p.stdin.write(f.tobytes())
 for i in range(1,11): p.stdin.write((fr[-1]*(1-i/11)+fr[0]*(i/11)).astype(np.uint8).tobytes())
