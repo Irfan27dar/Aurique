@@ -20,7 +20,7 @@ export const REGISTRATION_NUMBER = "";
 
 export type Product = {
   slug: string; name: string; short: string; when: string; price: number; was: number;
-  variants: string[]; image: string; tint: "pink" | "blue" | "mix"; line: string;
+  variants: string[]; image: string; clip: string; tint: "pink" | "blue" | "mix"; line: string;
   points: string[]; actives: [string, string][]; how: string[]; care: string; gallery: string[]; size: string;
 };
 
@@ -30,7 +30,7 @@ const NIGHT = "48666426769649";
 export const PRODUCTS: Product[] = [
   {
     slug: "hydra-glow", name: "Hydra Glow Day Cream", short: "Hydra Glow", when: "Step 1 · Morning", price: 119, was: 179,
-    variants: [HYDRA], image: "/images/card-hydra.webp", tint: "pink", size: "50 g",
+    variants: [HYDRA], image: "/images/card-hydra.webp", clip: "/video/card-hydra.mp4", tint: "pink", size: "50 g",
     line: "All-day moisture with a soft, even glow.",
     points: ["Hydrates and plumps with hyaluronic acid", "Evens the look of dark spots", "Sinks in fast, no film under SPF"],
     actives: [["Tranexamic acid", "Helps fade the look of dark spots and uneven tone."], ["Niacinamide", "Evens the look of skin tone and supports the skin barrier."], ["Ceramide NP", "Helps your skin hold on to moisture."], ["Hyaluronic acid", "Holds water in the skin for a plumper look."]],
@@ -40,7 +40,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "rejuvenate", name: "Rejuvenate+ Night Cream", short: "Rejuvenate+", when: "Step 2 · Night", price: 129, was: 199,
-    variants: [NIGHT], image: "/images/card-night.webp", tint: "blue", size: "50 g",
+    variants: [NIGHT], image: "/images/card-night.webp", clip: "/video/card-night.mp4", tint: "blue", size: "50 g",
     line: "Retinal that works while you sleep.",
     points: ["Smooths the look of fine lines with retinal", "Three peptides for firmer-looking skin", "Ceramides hold moisture in overnight"],
     actives: [["Retinal", "Helps smooth the look of fine lines and uneven texture."], ["Three peptides", "Help your skin look firmer."], ["Niacinamide", "Helps improve the look of uneven tone."], ["Ceramide NP", "Helps your skin hold on to moisture overnight."]],
@@ -50,7 +50,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "the-duo", name: "The Two-Step Duo", short: "The Duo", when: "Both steps · Best value", price: 248, was: 378,
-    variants: [HYDRA, NIGHT], image: "/images/card-duo.webp", tint: "mix", size: "2 x 50 g",
+    variants: [HYDRA, NIGHT], image: "/images/card-duo.webp", clip: "/video/card-duo.mp4", tint: "mix", size: "2 x 50 g",
     line: "Your whole routine. One cream for the day, one for the night.",
     points: ["Hydra Glow for your mornings", "Rejuvenate+ for your nights", "You save 130 AED"],
     actives: [["Hyaluronic acid", "Holds water in the skin for a plumper look."], ["Tranexamic acid", "Helps fade the look of dark spots, every morning."], ["Retinal", "Helps smooth the look of fine lines at night."], ["Three peptides", "Help your skin look firmer."]],

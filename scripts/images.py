@@ -8,7 +8,7 @@ def save(im,n,w=None,q=84):
     if w and im.width>w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
     im.save(O+n+".webp",quality=q,method=5)
 for n in ["hero-pump","hero-reviews","hero-duo","hero-mums","hero-approved","hero-delivery"]: save(Image.open(A+n+".png").convert("RGB"),n,2400)
-for n in ["card-hydra","card-night","card-duo"]: save(Image.open(A+n+".png").convert("RGB"),n,1000)
+# product card photos: see scripts/hover_clips.py
 for n in ["why-retinal","why-hydrate","why-clean","why-uae"]: save(Image.open(A+n+".png").convert("RGB"),n,1200)
 for n in ["model-routine","model-bundle","flowers"]:
     im=Image.open(A+n+".png"); save(im.crop(im.getchannel("A").point(lambda v:255*(v>12)).getbbox()),n,1200)

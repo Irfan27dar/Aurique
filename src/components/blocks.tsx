@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { APPROVED, FAQ, PRODUCTS, REGISTRATION_NUMBER, REVIEWS, type Product } from "@/lib/content";
+import { HoverClip } from "./HoverClip";
 import { AddButton, Icon, Rail, Stars } from "./ui";
 
 export function ProductCard({ p }: { p: Product }) {
   return (
-    <article className="card"><Link href={`/products/${p.slug}`} className="card-img"><img src={p.image} alt={p.name} loading="lazy" /><span className="save">Save {p.was - p.price} AED</span></Link>
+    <article className="card"><Link href={`/products/${p.slug}`} className="card-img"><HoverClip image={p.image} clip={p.clip} alt={p.name} /><span className="save">Save {p.was - p.price} AED</span></Link>
       <p className="card-when">{p.when}</p><h3><Link href={`/products/${p.slug}`}>{p.name}</Link></h3><p className="card-line">{p.line}</p>
       <p className="price"><strong>{p.price} AED</strong> <s aria-label={`Was ${p.was} AED`}>{p.was} AED</s></p><AddButton slug={p.slug} label="Add to bag" /></article>
   );
