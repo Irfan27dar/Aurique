@@ -36,9 +36,7 @@ def rs(a,s):
     h,w=a.shape[:2]; f=lambda c:np.asarray(Image.fromarray(c).resize((round(w*s),round(h*s)),Image.LANCZOS))
     return np.stack([f(a[...,k]) for k in range(a.shape[2])],-1)
 LIFT=(1.13,1.14,1.17)
-# founder on soft rose
-im,m=subject("founder",(1.05,1.05,1.05)); h,w=im.shape[:2]; bg=grad(w,h,[(0,(225,189,181)),(1,(244,237,235))])
-save(Image.fromarray(np.clip(comp(bg,im,m,0,0),0,255).astype(np.uint8)).crop((round(w*.2),round(h*.2),round(w*.2)+round(h*.8),h)),"founder",1100)
+# founder picture: see scripts/founder.py
 # pump loop: square 900, half speed there, ends on a hold, then a short dissolve to the start (never reversed: cream must not go back in)
 N=range(4,46)
 def frame(i):
