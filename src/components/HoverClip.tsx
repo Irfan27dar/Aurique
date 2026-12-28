@@ -15,7 +15,7 @@ export function HoverClip({ image, clip, alt }: { image: string; clip: string; a
     const playing = () => { if (want) setOn(true); };
     v.addEventListener("playing", playing);
     // fetch the clip shortly before the photo scrolls into view, so it starts at once
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; v.load(); near.disconnect(); } }, { rootMargin: "300px" });
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; if (v.readyState === 0) v.load(); if (want) play(); near.disconnect(); } }, { rootMargin: "300px" });
     near.observe(link);
     const touch = matchMedia("(hover: none)").matches;
     const seen = new IntersectionObserver(([e]) => (e.intersectionRatio >= .6 ? play() : stop()), { threshold: [0, .6] });
