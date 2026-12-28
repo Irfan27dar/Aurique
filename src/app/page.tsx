@@ -22,7 +22,6 @@ export default function Home() {
       <section id="mums" className="wrap sec"><div className="mums"><div><h2 className="h left">{MUMS.title}</h2><p className="lead">{MUMS.body}</p>
         <dl>{MUMS.points.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl><AddButton slug="the-duo" label="Add the duo · 248 AED" /><p className="note">{MUMS.note}</p></div>
         <img src="/images/flowers.webp" alt="Hydra Glow jar with cream and rose peonies" loading="lazy" /></div></section>
-      <section className="wrap big"><p>Serious actives. Two simple steps. <em>Made right here in the UAE.</em></p></section>
       <section className="wrap sec"><div className="bundle"><img src="/images/model-bundle.webp" alt="Laughing woman in a teal hat holding both Aurique jars" loading="lazy" />
         <div><h2 className="h left">Get both creams, save 130 AED</h2><p className="lead">Day and night together for 248 AED. That was 378 AED.</p><AddButton slug="the-duo" label="Add both to bag" /></div></div></section>
       <section id="approved" className="wrap sec"><h2 className="h">Checked, registered, made here</h2><Approved /></section>
